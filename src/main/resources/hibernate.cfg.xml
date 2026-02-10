@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE hibernate-configuration PUBLIC
+        "-//Hibernate/Hibernate Configuration DTD 3.0//EN"
+        "http://hibernate.sourceforge.net/hibernate-configuration-3.0.dtd">
+
+<hibernate-configuration>
+    <session-factory>
+
+        <!-- 1️⃣ Driver JDBC -->
+        <property name="hibernate.connection.driver_class">com.mysql.cj.jdbc.Driver</property>
+
+        <!-- 2️⃣ URL de connexion -->
+        <property name="hibernate.connection.url">
+            jdbc:mysql://localhost:3306/test_di25?serverTimezone=UTC
+        </property>
+
+        <!-- 3️⃣ Utilisateur et mot de passe -->
+        <property name="hibernate.connection.username">root</property>
+        <property name="hibernate.connection.password">mysql</property>
+
+        <!-- 4️⃣ Dialecte SQL pour MySQL -->
+        <property name="hibernate.dialect">org.hibernate.dialect.MySQLDialect</property>
+
+        <!-- 5️⃣ Création automatique des tables -->
+        <property name="hibernate.hbm2ddl.auto">update</property>
+
+        <!-- 6️⃣ Affichage des requêtes SQL dans la console -->
+        <property name="hibernate.show_sql">true</property>
+        <property name="hibernate.format_sql">true</property>
+
+        <!-- Entités -->
+        <mapping class="com.test.di25.Restaurant"/>
+        <mapping class="com.test.di25.Table"/>
+    </session-factory>
+</hibernate-configuration>
